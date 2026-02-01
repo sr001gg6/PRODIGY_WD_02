@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stopwatch | ProDigy Infotech</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #141E30, #243B55);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #00ffff;
+    }
+
+    .stopwatch {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 2rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    #display {
+      font-size: 3rem;
+      margin: 20px 0;
+      letter-spacing: 2px;
+    }
+
+    .buttons button {
+      background: #00ffff;
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .buttons button:hover {
+      background: #00bfff;
+    }
+
+    ul {
+      list-style: none;
+      margin-top: 20px;
+      max-height: 150px;
+      overflow-y: auto;
+    }
+
+    li {
+      background: rgba(255,255,255,0.2);
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 8px;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Stopwatch Web Application</h1>
+  <div class="stopwatch">
+    <div id="display">00:00:00</div>
+    <div class="buttons">
+      <button id="startBtn">Start</button>
+      <button id="pauseBtn">Pause</button>
+      <button id="resetBtn">Reset</button>
+      <button id="lapBtn">Lap</button>
+    </div>
+    <ul id="laps"></ul>
+  </div>
+
+  <footer>
+    <p>Comillas Negras | Task-02 | ProDigy Infotech</p>
+  </footer>
+
+  <script>
+    let [hours, minutes, seconds] = [0, 0, 0];
+    let display = document.getElementById('display');
+    let timer = null;
+
+    function updateDisplay() {
+      let h = hours < 10 ? '0' + hours : hours;
+      let m = minutes < 10 ? '0' + minutes : minutes;
+      let s = seconds < 10 ? '0' + seconds : seconds;
+      display.innerText = `${h}:${m}:${s}`;
+    }
+
+    function stopwatch() {
+      seconds++;
+      if (seconds == 60) {
+        seconds = 0;
+        minutes++;
+        if (minutes == 60) {
+          minutes = 0;
+          hours++;
+        }
+      }
+      updateDisplay();
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      if (timer !== null) clearInterval(timer);
+      timer = setInterval(stopwatch, 1000);
+    });
+
+    document.getElementById('pauseBtn').addEventListener('click', () => {
+      clearInterval(timer);
+    });
+
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      clearInterval(timer);
+      [hours, minutes, seconds] = [0, 0, 0];
+      updateDisplay();
+      document.getElementById('laps').innerHTML = '';
+    });
+
+    document.getElementById('lapBtn').addEventListener('click', () => {
+      let lapTime = display.innerText;
+      let li = document.createElement('li');
+      li.innerText = `Lap: ${lapTime}`;
+      document.getElementById('laps').appendChild(li);
+    });
+  </script>
+
+</body>
+</html>
